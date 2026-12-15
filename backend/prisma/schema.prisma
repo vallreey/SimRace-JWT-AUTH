@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  username  String
+  password  String // hanya hash bcrypt, tidak pernah password asli
+  createdAt DateTime @default(now())
+  laps      Lap[]
+
+  @@map("users")
+}
+
+model Lap {
+  id        String   @id @default(uuid())
+  userId    String
+  game      String
+  track     String
+  car       String
+  lapTimeMs Int // waktu lap dalam milidetik, mis. 1:48.532 = 108532
+  notes     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("laps")
+}
