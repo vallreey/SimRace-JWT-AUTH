@@ -30,18 +30,22 @@ export default function AuthForm({ onLogin }) {
 
   return (
     <form className="panel auth" onSubmit={submit}>
-      <h2>{mode === 'login' ? 'Masuk ke pit wall' : 'Buat akun pembalap'}</h2>
+      <div className="auth-heading">
+        <span className="eyebrow">DRIVER ACCESS</span>
+        <h2>{mode === 'login' ? 'Masuk ke pit wall' : 'Buat akun pembalap'}</h2>
+        <p className="muted">Akses catatan lap dan telemetry pribadimu.</p>
+      </div>
 
       <label>Email
-        <input type="email" required value={form.email} onChange={set('email')} />
+        <input type="email" autoComplete="email" placeholder="driver@example.com" required value={form.email} onChange={set('email')} />
       </label>
       {mode === 'register' && (
         <label>Nama pembalap
-          <input required minLength={3} maxLength={40} value={form.username} onChange={set('username')} />
+          <input autoComplete="username" placeholder="Nama pembalap" required minLength={3} maxLength={40} value={form.username} onChange={set('username')} />
         </label>
       )}
       <label>Password
-        <input type="password" required minLength={8} maxLength={72} value={form.password} onChange={set('password')} />
+        <input type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} placeholder="Minimal 8 karakter" required minLength={8} maxLength={72} value={form.password} onChange={set('password')} />
       </label>
 
       {error && <p className="error" role="alert">{error}</p>}
