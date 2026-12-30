@@ -1,4 +1,8 @@
-const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+const rawBase = import.meta.env.VITE_API_URL?.trim();
+if (!rawBase && import.meta.env.PROD) {
+  throw new Error('VITE_API_URL wajib diset saat build production.');
+}
+const BASE = (rawBase || 'http://localhost:3000').replace(/\/+$/, '');
 
 export const tokenStore = {
   get: () => localStorage.getItem('accessToken'),

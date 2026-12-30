@@ -68,7 +68,7 @@ export class AiService {
     const apiKey = this.config.get<string>('OPENROUTER_API_KEY');
     if (!apiKey) {
       throw new ServiceUnavailableException(
-        'Layanan AI belum dikonfigurasi. Tambahkan OPENROUTER_API_KEY ke backend/.env.',
+        'Layanan AI belum dikonfigurasi. Pastikan environment variable OPENROUTER_API_KEY telah diset.',
       );
     }
 
