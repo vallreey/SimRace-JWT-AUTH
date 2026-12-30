@@ -28,7 +28,7 @@ export default function App() {
       <header className="site-header">
         <div className="nav-shell">
           <a className="brand" href={user ? '#overview' : '#top'}>
-            <span className="brand-mark" aria-hidden="true">⚑</span>
+            <img className="brand-mark" src="/images/logo.jpeg" alt="" aria-hidden="true" />
             <span className="brand-copy">
               <strong>PIT WALL</strong>
               <small>SIM TELEMETRY HUB</small>
