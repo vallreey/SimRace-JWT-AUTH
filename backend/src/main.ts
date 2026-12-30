@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 
@@ -17,10 +17,8 @@ function parseAllowedOrigins(raw?: string): string[] {
     .filter(Boolean);
 }
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-
-  // Di belakang reverse proxy (Render/Railway), aktifkan trust proxy agar IP asli
+export async function configureApp(app: INestApplication): Promise<INestApplication> {
+  // Di belakang reverse proxy (Vercel), aktifkan trust proxy agar IP asli
   // terbaca dengan benar oleh rate limiter (ThrottlerGuard).
   app.getHttpAdapter().getInstance().set('trust proxy', 1);
 
@@ -45,7 +43,17 @@ async function bootstrap() {
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
   );
 
+  return app;
+}
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  await configureApp(app);
+
   const port = Number(process.env.PORT) || 3000;
   await app.listen(port, '0.0.0.0');
 }
-bootstrap();
+
+if (!process.env.VERCEL) {
+  bootstrap();
+}
