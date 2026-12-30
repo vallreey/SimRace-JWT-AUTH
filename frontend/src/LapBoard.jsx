@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from './api';
 import { formatLapTime, parseLapTime } from './time';
+import CarList from './Cars';
+import { TRACKS, PRESETS } from './data';
 
 const GAMES = ['Assetto Corsa Competizione', 'Assetto Corsa', 'iRacing', 'F1 24', 'rFactor 2', 'Le Mans Ultimate'];
 const EMPTY = { game: GAMES[0], track: '', car: '', time: '', notes: '' };
 
 export default function LapBoard({ onUnauthorized, driver }) {
   const [laps, setLaps] = useState([]);
-  const [form, setForm] = useState(EMPTY);
+  const [form, setForm] = useState(() => ({ ...EMPTY, ...JSON.parse(sessionStorage.getItem('pick') || '{}') }));
+  const [picking, setPicking] = useState(false);
+  useEffect(() => { sessionStorage.removeItem('pick'); }, []);
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
   const [probe, setProbe] = useState('');
@@ -210,6 +214,11 @@ export default function LapBoard({ onUnauthorized, driver }) {
               <span className="section-index">02</span>
             </header>
             <form className="form-stack lap-form" onSubmit={save}>
+              <div className="presets" aria-label="Preset cepat">
+                {PRESETS.map(([name, values]) => (
+                  <button type="button" className="ghost" key={name} onClick={() => setForm({ ...form, ...values })}>{name}</button>
+                ))}
+              </div>
               <div className="field-grid">
                 <label>Game
                   <select value={form.game} onChange={set('game')}>
@@ -217,7 +226,8 @@ export default function LapBoard({ onUnauthorized, driver }) {
                   </select>
                 </label>
                 <label>Trek
-                  <input required maxLength={80} placeholder="Monza" value={form.track} onChange={set('track')} />
+                  <input required maxLength={80} list="track-list" placeholder="Monza" value={form.track} onChange={set('track')} />
+                  <datalist id="track-list">{TRACKS.map((t) => <option key={t.name} value={t.name} />)}</datalist>
                 </label>
                 <label>Mobil
                   <input required maxLength={80} placeholder="BMW M4 GT3" value={form.car} onChange={set('car')} />
@@ -226,6 +236,10 @@ export default function LapBoard({ onUnauthorized, driver }) {
                   <input required className="time mono" placeholder="1:48.532" value={form.time} onChange={set('time')} />
                 </label>
               </div>
+              <button type="button" className="ghost" aria-expanded={picking} onClick={() => setPicking(!picking)}>
+                {picking ? 'Tutup daftar mobil' : 'Pilih mobil dari daftar'}
+              </button>
+              {picking && <CarList game={form.game} onPick={(c) => { setForm({ ...form, car: c.name }); setPicking(false); }} />}
               <label>Catatan setup
                 <input maxLength={500} placeholder="Wing 5, tekanan ban 27.5 psi" value={form.notes} onChange={set('notes')} />
               </label>

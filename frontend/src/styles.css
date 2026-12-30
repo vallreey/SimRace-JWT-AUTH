@@ -249,3 +249,14 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.page { width: min(1100px, 100% - 2rem); margin: 2rem auto; min-height: 60vh; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1rem; align-items: start; }
+.card-grid .panel { padding: 1.25rem; }
+.car-filter, .presets { display: flex; flex-wrap: wrap; gap: .5rem; }
+.car-filter input { flex: 1; }
+.car-filter select { width: auto; }
+.car-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: .75rem; max-height: 70vh; overflow-y: auto; }
+.car-list li { display: flex; flex-direction: column; gap: .5rem; padding: .5rem; border: 1px solid #8884; border-radius: 6px; }
+.car-list img, .car-list svg { width: 100%; height: 110px; object-fit: cover; }
+.car-list small { display: block; opacity: .7; }

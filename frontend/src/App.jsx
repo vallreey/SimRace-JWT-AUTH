@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api, tokenStore } from './api';
 import AuthForm from './AuthForm';
 import LapBoard from './LapBoard';
+import { PAGES } from './Pages';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -16,6 +17,20 @@ export default function App() {
       .catch(() => tokenStore.clear())
       .finally(() => setChecking(false));
   }, []);
+
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const change = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', change);
+    return () => window.removeEventListener('hashchange', change);
+  }, []);
+  const page = PAGES[hash.slice(2)];
+  const Page = page?.[1];
+  useEffect(() => {
+    if (page) window.scrollTo(0, 0);
+    else document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, user]);
+  const links = [['#overview', 'Overview'], ['#catat-lap', 'Catat lap'], ...Object.entries(PAGES).map(([k, [label]]) => [`#/${k}`, label])];
 
   const logout = () => {
     tokenStore.clear();
@@ -36,11 +51,7 @@ export default function App() {
           </a>
           {user && (
             <nav className="desktop-nav" aria-label="Navigasi utama">
-              <a href="#overview">Overview</a>
-              <a href="#buat-draf">Draf AI</a>
-              <a href="#catat-lap">Catat Lap</a>
-              <a href="#riwayat-lap">Riwayat Lap</a>
-              <a href="#uji-keamanan">Uji Keamanan</a>
+              {links.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
             </nav>
           )}
           <div className="nav-actions">
@@ -61,16 +72,14 @@ export default function App() {
         </div>
         {user && mobileMenuOpen && (
           <nav className="mobile-nav" aria-label="Navigasi seluler">
-            <a href="#overview" onClick={() => setMobileMenuOpen(false)}>Overview</a>
-            <a href="#buat-draf" onClick={() => setMobileMenuOpen(false)}>Buat draf lap dengan AI</a>
-            <a href="#catat-lap" onClick={() => setMobileMenuOpen(false)}>Catat lap baru</a>
-            <a href="#riwayat-lap" onClick={() => setMobileMenuOpen(false)}>Riwayat lap</a>
-            <a href="#uji-keamanan" onClick={() => setMobileMenuOpen(false)}>Uji keamanan</a>
+            {links.map(([h, t]) => <a key={h} href={h} onClick={() => setMobileMenuOpen(false)}>{t}</a>)}
           </nav>
         )}
       </header>
       {checking ? (
         <main className="page-status"><p className="muted">Memeriksa sesi...</p></main>
+      ) : user && page ? (
+        <main className="page"><h1>{page[0]}</h1><Page user={user} onUnauthorized={logout} /></main>
       ) : user ? (
         <LapBoard onUnauthorized={logout} driver={user.username} />
       ) : (
