@@ -9,12 +9,18 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
-  username  String
-  password  String // hanya hash bcrypt, tidak pernah password asli
-  createdAt DateTime @default(now())
-  laps      Lap[]
+  id           String   @id @default(uuid())
+  email        String   @unique
+  username     String
+  password     String // hanya hash bcrypt, tidak pernah password asli
+  raceNumber   Int?
+  team         String?
+  favoriteCar  String?
+  favoriteGame String?
+  bio          String?
+  avatarPreset String?
+  createdAt    DateTime @default(now())
+  laps         Lap[]
 
   @@map("users")
 }

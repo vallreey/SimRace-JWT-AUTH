@@ -1,9 +1,10 @@
-import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { AuthGuard } from './auth.guard';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -26,5 +27,11 @@ export class AuthController {
   @Get('me')
   me(@Req() req) {
     return this.auth.me(req.user.sub);
+  }
+
+  @UseGuards(AuthGuard)
+  @Patch('profile')
+  updateProfile(@Req() req, @Body() dto: UpdateProfileDto) {
+    return this.auth.updateProfile(req.user.sub, dto);
   }
 }

@@ -30,12 +30,24 @@ export default function App() {
     if (page) window.scrollTo(0, 0);
     else document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash, user]);
-  const links = [['#overview', 'Overview'], ['#catat-lap', 'Catat lap'], ...Object.entries(PAGES).map(([k, [label]]) => [`#/${k}`, label])];
+  const links = [
+    ['#overview', 'Overview'],
+    ['#catat-lap', 'Catat lap'],
+    ['#grafik-lap', 'Grafik'],
+    ...Object.entries(PAGES).map(([k, [label]]) => [`#/${k}`, label]),
+  ];
+
+  const isActive = (h) => {
+    if (h.startsWith('#/')) return hash === h;
+    if (!page && h === '#overview') return !hash || hash === '#overview';
+    return hash === h;
+  };
 
   const logout = () => {
     tokenStore.clear();
     setUser(null);
     setMobileMenuOpen(false);
+    window.location.hash = '';
   };
 
   return (
@@ -51,11 +63,18 @@ export default function App() {
           </a>
           {user && (
             <nav className="desktop-nav" aria-label="Navigasi utama">
-              {links.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
+              {links.map(([h, t]) => (
+                <a key={h} href={h} className={isActive(h) ? 'active' : ''}>{t}</a>
+              ))}
             </nav>
           )}
           <div className="nav-actions">
-            {user && <span className="driver-badge"><span aria-hidden="true">●</span>{user.username}</span>}
+            {user && (
+              <a className="driver-badge" href="#/profil" title="Lihat profil pembalap">
+                <span aria-hidden="true">●</span>
+                {user.raceNumber != null ? `#${user.raceNumber} ` : ''}{user.username}
+              </a>
+            )}
             {user && <button type="button" className="ghost" onClick={logout}>Keluar</button>}
             {user && (
               <button
@@ -72,16 +91,24 @@ export default function App() {
         </div>
         {user && mobileMenuOpen && (
           <nav className="mobile-nav" aria-label="Navigasi seluler">
-            {links.map(([h, t]) => <a key={h} href={h} onClick={() => setMobileMenuOpen(false)}>{t}</a>)}
+            {links.map(([h, t]) => (
+              <a key={h} href={h} className={isActive(h) ? 'active' : ''} onClick={() => setMobileMenuOpen(false)}>{t}</a>
+            ))}
           </nav>
         )}
       </header>
       {checking ? (
         <main className="page-status"><p className="muted">Memeriksa sesi...</p></main>
       ) : user && page ? (
-        <main className="page"><h1>{page[0]}</h1><Page user={user} onUnauthorized={logout} /></main>
+        <main className="page">
+          <div className="page-header">
+            <span className="section-kicker">PIT WALL MODULE</span>
+            <h1>{page[0]}</h1>
+          </div>
+          <Page user={user} onUnauthorized={logout} onUserUpdate={setUser} />
+        </main>
       ) : user ? (
-        <LapBoard onUnauthorized={logout} driver={user.username} />
+        <LapBoard onUnauthorized={logout} driver={user.username} user={user} />
       ) : (
         <main className="auth-stage" id="top">
           <section className="auth-intro">

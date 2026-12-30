@@ -1,42 +1,204 @@
-// [id, nama, kelas, game yang punya, judul artikel Wikipedia untuk foto]
-const A = 'Assetto Corsa Competizione', C = 'Assetto Corsa', I = 'iRacing', F = 'F1 24', L = 'Le Mans Ultimate', R = 'rFactor 2';
-export const CARS = [
-  ['m4', 'BMW M4 GT3', 'GT3', [A, I, L, R], 'BMW M4'],
-  ['296', 'Ferrari 296 GT3', 'GT3', [A, I, L], 'Ferrari 296'],
-  ['992', 'Porsche 911 GT3 R', 'GT3', [A, I, L], 'Porsche 911 GT3'],
-  ['amg', 'Mercedes-AMG GT3', 'GT3', [A, C, I, R], 'Mercedes-AMG GT'],
-  ['r8', 'Audi R8 LMS GT3', 'GT3', [A, C, I, R], 'Audi R8'],
-  ['hur', 'Lamborghini Huracán GT3', 'GT3', [A, C, I, L], 'Lamborghini Huracán'],
-  ['720', 'McLaren 720S GT3', 'GT3', [A, I, L, R], 'McLaren 720S'],
-  ['amr', 'Aston Martin Vantage GT3', 'GT3', [A, I, L], 'Aston Martin Vantage'],
-  ['499', 'Ferrari 499P', 'Hypercar', [L], 'Ferrari 499P'],
-  ['963', 'Porsche 963', 'Hypercar', [L, I], 'Porsche 963'],
-  ['gr10', 'Toyota GR010 Hybrid', 'Hypercar', [L], 'Toyota GR010 Hybrid'],
-  ['sf24', 'Ferrari SF-24', 'Formula', [F], 'Ferrari SF-24'],
-  ['rb20', 'Red Bull RB20', 'Formula', [F], 'Red Bull Racing RB20'],
-  ['mx5', 'Mazda MX-5 Cup', 'Road', [C, I], 'Mazda MX-5'],
-  ['gtr', 'Nissan GT-R', 'Road', [C], 'Nissan GT-R'],
-].map(([id, name, cls, games, wiki]) => ({ id, name, cls, games, wiki }));
+export const GAMES = [
+  'Assetto Corsa Competizione',
+  'Assetto Corsa',
+  'iRacing',
+  'F1 24',
+  'rFactor 2',
+  'Le Mans Ultimate',
+];
 
-// [nama, negara, panjang km, tikungan, ciri]
+const [A, C, I, F, R, L] = GAMES;
+
+export const CARS = [
+  { id: 'm4', name: 'BMW M4 GT3', cls: 'GT3', games: [A, I, L, R], engine: '3.0L I6 Twin-Turbo', power: '590 hp', weight: '1.300 kg' },
+  { id: '296', name: 'Ferrari 296 GT3', cls: 'GT3', games: [A, I, L], engine: '3.0L V6 Twin-Turbo', power: '600 hp', weight: '1.250 kg' },
+  { id: '992', name: 'Porsche 911 GT3 R', cls: 'GT3', games: [A, I, L], engine: '4.2L Flat-6 NA', power: '565 hp', weight: '1.250 kg' },
+  { id: 'amg', name: 'Mercedes-AMG GT3', cls: 'GT3', games: [A, C, I, R], engine: '6.2L V8 NA', power: '550 hp', weight: '1.285 kg' },
+  { id: 'r8', name: 'Audi R8 LMS GT3', cls: 'GT3', games: [A, C, I, R], engine: '5.2L V10 NA', power: '585 hp', weight: '1.235 kg' },
+  { id: 'hur', name: 'Lamborghini Huracán GT3', cls: 'GT3', games: [A, C, I, L], engine: '5.2L V10 NA', power: '585 hp', weight: '1.230 kg' },
+  { id: '720', name: 'McLaren 720S GT3', cls: 'GT3', games: [A, I, L, R], engine: '4.0L V8 Twin-Turbo', power: '500 hp', weight: '1.210 kg' },
+  { id: 'amr', name: 'Aston Martin Vantage GT3', cls: 'GT3', games: [A, I, L], engine: '4.0L V8 Twin-Turbo', power: '535 hp', weight: '1.245 kg' },
+  { id: '499', name: 'Ferrari 499P', cls: 'Hypercar', games: [L], engine: '3.0L V6 Hybrid', power: '680 hp', weight: '1.030 kg' },
+  { id: '963', name: 'Porsche 963', cls: 'Hypercar', games: [L, I], engine: '4.6L V8 Hybrid', power: '680 hp', weight: '1.030 kg' },
+  { id: 'gr10', name: 'Toyota GR010 Hybrid', cls: 'Hypercar', games: [L], engine: '3.5L V6 Hybrid', power: '680 hp', weight: '1.040 kg' },
+  { id: 'sf24', name: 'Ferrari SF-24', cls: 'Formula', games: [F], engine: '1.6L V6 Turbo Hybrid', power: '1.000+ hp', weight: '798 kg' },
+  { id: 'rb20', name: 'Red Bull RB20', cls: 'Formula', games: [F], engine: '1.6L V6 Turbo Hybrid', power: '1.000+ hp', weight: '798 kg' },
+  { id: 'mx5', name: 'Mazda MX-5 Cup', cls: 'Road', games: [C, I], engine: '2.0L I4 NA', power: '181 hp', weight: '1.050 kg' },
+  { id: 'gtr', name: 'Nissan GT-R', cls: 'Road', games: [C], engine: '3.8L V6 Twin-Turbo', power: '565 hp', weight: '1.750 kg' },
+].map((c) => ({ ...c, image: `/cars/${c.id}.jpg` }));
+
 export const TRACKS = [
-  ['Monza', 'Italia', 5.793, 11, 'Lurus panjang; pakai downforce rendah dan jaga pengereman di Variante.'],
-  ['Spa-Francorchamps', 'Belgia', 7.004, 19, 'Eau Rouge dan Raidillon; butuh kompromi aero antar sektor.'],
-  ['Silverstone', 'Inggris', 5.891, 18, 'Tikungan cepat beruntun di Maggotts dan Becketts.'],
-  ['Nürburgring GP', 'Jerman', 5.148, 15, 'Teknis, banyak pengereman berat.'],
-  ['Suzuka', 'Jepang', 5.807, 18, 'Bentuk angka delapan; sektor S menuntut ritme.'],
-  ['Le Mans', 'Prancis', 13.626, 38, 'Kecepatan puncak tinggi di Mulsanne.'],
-  ['Barcelona', 'Spanyol', 4.657, 14, 'Bagus untuk menguji setup karena karakternya lengkap.'],
-  ['Mandalika', 'Indonesia', 4.301, 17, 'Mengalir dan sempit di beberapa bagian.'],
-].map(([name, country, km, turns, tip]) => ({ name, country, km, turns, tip }));
+  {
+    id: 'monza',
+    name: 'Monza',
+    country: 'Italia',
+    flag: 'IT',
+    km: 5.793,
+    turns: 11,
+    difficulty: 'Mudah',
+    record: '1:46.3 (GT3)',
+    image: '/tracks/monza.png',
+    tip: 'Lurus panjang "Temple of Speed"; pakai downforce rendah dan jaga pengereman awal di Variante del Rettifilo.',
+  },
+  {
+    id: 'spa',
+    name: 'Spa-Francorchamps',
+    country: 'Belgia',
+    flag: 'BE',
+    km: 7.004,
+    turns: 19,
+    difficulty: 'Menengah',
+    record: '2:15.5 (GT3)',
+    image: '/tracks/spa.png',
+    tip: 'Eau Rouge dan Raidillon menuntut komitmen penuh; butuh kompromi aero antara Kemmel Straight dan sektor tengah.',
+  },
+  {
+    id: 'silverstone',
+    name: 'Silverstone',
+    country: 'Inggris',
+    flag: 'GB',
+    km: 5.891,
+    turns: 18,
+    difficulty: 'Menengah',
+    record: '1:56.8 (GT3)',
+    image: '/tracks/silverstone.png',
+    tip: 'Rangkaian tikungan cepat Maggotts, Becketts, dan Chapel menentukan ritme dan kecepatan keluar ke Hangar Straight.',
+  },
+  {
+    id: 'nurburgring',
+    name: 'Nürburgring GP',
+    country: 'Jerman',
+    flag: 'DE',
+    km: 5.148,
+    turns: 15,
+    difficulty: 'Tinggi',
+    record: '1:53.4 (GT3)',
+    image: '/tracks/nurburgring.png',
+    tip: 'Teknis dengan banyak pengereman berat dan apex ganda; manajemen suhu ban belakang sangat krusial.',
+  },
+  {
+    id: 'suzuka',
+    name: 'Suzuka',
+    country: 'Jepang',
+    flag: 'JP',
+    km: 5.807,
+    turns: 18,
+    difficulty: 'Tinggi',
+    record: '1:58.2 (GT3)',
+    image: '/tracks/suzuka.png',
+    tip: 'Bentuk angka delapan legendaris; sektor S (Esses) menghukum kesalahan kecil dan menuntut presisi throttle.',
+  },
+  {
+    id: 'lemans',
+    name: 'Le Mans',
+    country: 'Prancis',
+    flag: 'FR',
+    km: 13.626,
+    turns: 38,
+    difficulty: 'Tinggi',
+    record: '3:24.1 (Hypercar)',
+    image: '/tracks/lemans.jpg',
+    tip: 'Kecepatan puncak ekstrem di Mulsanne Straight; prioritaskan low drag dan stabilitas di Porsche Curves.',
+  },
+  {
+    id: 'barcelona',
+    name: 'Barcelona',
+    country: 'Spanyol',
+    flag: 'ES',
+    km: 4.657,
+    turns: 14,
+    difficulty: 'Menengah',
+    record: '1:43.2 (GT3)',
+    image: '/tracks/barcelona.png',
+    tip: 'Sirkuit tolok ukur untuk menguji setup karena memadukan tikungan cepat, sedang, dan lambat secara seimbang.',
+  },
+  {
+    id: 'mandalika',
+    name: 'Mandalika',
+    country: 'Indonesia',
+    flag: 'ID',
+    km: 4.301,
+    turns: 17,
+    difficulty: 'Menengah',
+    record: '1:32.0 (GT3)',
+    image: '/tracks/mandalika.png',
+    tip: 'Layout mengalir cepat di tepi pantai Lombok; jaga garis balap halus di sektor 2 agar tidak kehilangan momentum.',
+  },
+];
 
 export const GAME_BIO = [
-  [A, 'Kunos Simulazioni', 2019, 'Simulator resmi GT World Challenge, fokus GT3 dan GT4.'],
-  [C, 'Kunos Simulazioni', 2014, 'Terkenal dengan komunitas mod mobil dan trek yang sangat besar.'],
-  [I, 'iRacing.com', 2008, 'Balap online berlangganan dengan sistem rating dan lisensi.'],
-  [F, 'Codemasters', 2024, 'Game resmi Formula 1 musim 2024.'],
-  [R, 'Studio 397', 2013, 'Model ban dan fisika detail, populer untuk liga.'],
-  [L, 'Studio 397', 2024, 'Game resmi FIA WEC: Hypercar, LMP2, dan GT3.'],
+  {
+    id: 'acc',
+    name: A,
+    short: 'ACC',
+    dev: 'Kunos Simulazioni',
+    year: 2019,
+    platforms: 'PC · PS5 · Xbox Series',
+    accent: '#e10600',
+    tags: ['GT3 Resmi', 'Cuaca Dinamis', 'Laser-Scanned'],
+    highlights: 'Model ban 5-titik realistis, balap endurance siang-malam, dan lisensi resmi Fanatec GT World Challenge.',
+    bio: 'Simulator resmi GT World Challenge dengan fokus penuh pada mobil GT3 dan GT4. Jadi standar komunitas untuk league racing endurance.',
+  },
+  {
+    id: 'ac',
+    name: C,
+    short: 'AC',
+    dev: 'Kunos Simulazioni',
+    year: 2014,
+    platforms: 'PC · PS4 · Xbox One',
+    accent: '#f97316',
+    tags: ['Modding', 'Drift', 'Road & Race'],
+    highlights: 'Dukungan Content Manager & CSP membuka ribuan mobil, sirkuit, dan mode cuaca komunitas.',
+    bio: 'Terkenal dengan ekosistem mod mobil dan trek yang sangat besar. Cocok untuk semua disiplin dari track day hingga touge dan drift.',
+  },
+  {
+    id: 'iracing',
+    name: I,
+    short: 'iRacing',
+    dev: 'iRacing.com',
+    year: 2008,
+    platforms: 'PC',
+    accent: '#3b82f6',
+    tags: ['Online Rating', 'Lisensi FIA', 'Kompetitif'],
+    highlights: 'Matchmaking iRating & Safety Rating per jam, stewards otomatis, dan seri resmi balap jalanan hingga oval.',
+    bio: 'Platform balap online berlangganan paling kompetitif di sim racing dengan jadwal seri terstruktur setiap musim.',
+  },
+  {
+    id: 'f124',
+    name: F,
+    short: 'F1 24',
+    dev: 'Codemasters / EA Sports',
+    year: 2024,
+    platforms: 'PC · PS5 · PS4 · Xbox',
+    accent: '#ec4899',
+    tags: ['Formula 1', 'Career Mode', 'Time Trial'],
+    highlights: 'Pembaruan dinamika suspensi EA Sports Dynamic Handling, mode Driver Career baru, dan seluruh grid musim 2024.',
+    bio: 'Game resmi Kejuaraan Dunia Formula 1 musim 2024 lengkap dengan mode karier mendalam, multiplayer, dan leaderboard time trial.',
+  },
+  {
+    id: 'rf2',
+    name: R,
+    short: 'rFactor 2',
+    dev: 'Studio 397',
+    year: 2013,
+    platforms: 'PC',
+    accent: '#a855f7',
+    tags: ['Fisika Ban', 'RealRoad', 'Liga'],
+    highlights: 'Teknologi RealRoad menyimpan bekas karet ban dinamis di aspal sepanjang sesi latihan dan balapan.',
+    bio: 'Simulator dengan force feedback dan model ban sangat detail, populer untuk liga ketahanan dan pengujian engineering.',
+  },
+  {
+    id: 'lmu',
+    name: L,
+    short: 'LMU',
+    dev: 'Studio 397',
+    year: 2024,
+    platforms: 'PC',
+    accent: '#22c55e',
+    tags: ['FIA WEC', 'Hypercar', 'LMGT3'],
+    highlights: 'Hadir dengan kelas Hypercar hybrid, LMP2, dan LMGT3 di sirkuit legendaris seperti Le Mans, Spa, dan Fuji.',
+    bio: 'Game resmi FIA World Endurance Championship yang membawa nuansa balap ketahanan 24 jam langsung ke kokpitmu.',
+  },
 ];
 
 export const PRESETS = [
@@ -45,3 +207,24 @@ export const PRESETS = [
   ['Hypercar Le Mans', { game: L, track: 'Le Mans', car: 'Ferrari 499P', notes: 'Low drag' }],
   ['F1 Silverstone', { game: F, track: 'Silverstone', car: 'Ferrari SF-24', notes: 'Time trial' }],
 ];
+
+export const AVATAR_PRESETS = [
+  { id: 'red', label: 'Scuderia Red', bg: 'linear-gradient(135deg, #e10600, #7f1d1d)' },
+  { id: 'purple', label: 'Purple Sector', bg: 'linear-gradient(135deg, #a855f7, #4c1d95)' },
+  { id: 'blue', label: 'Apex Blue', bg: 'linear-gradient(135deg, #2563eb, #1e3a8a)' },
+  { id: 'green', label: 'British Racing', bg: 'linear-gradient(135deg, #16a34a, #14532d)' },
+  { id: 'orange', label: 'Papaya Spark', bg: 'linear-gradient(135deg, #f97316, #7c2d12)' },
+  { id: 'silver', label: 'Silver Arrow', bg: 'linear-gradient(135deg, #64748b, #1e293b)' },
+];
+
+export function findTrack(name) {
+  if (!name) return null;
+  const q = name.trim().toLowerCase();
+  return TRACKS.find((t) => t.name.toLowerCase() === q) || null;
+}
+
+export function findCar(name) {
+  if (!name) return null;
+  const q = name.trim().toLowerCase();
+  return CARS.find((c) => c.name.toLowerCase() === q) || null;
+}
